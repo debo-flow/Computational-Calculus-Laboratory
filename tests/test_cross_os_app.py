@@ -81,7 +81,9 @@ def test_cross_os_server_all_endpoints_static_and_security():
         assert code == 200 and pv["convergent"] is True and pv["value"] == "0"
 
         # 7. Taylor & Series
-        code, tay = _http_json(f"{base}/api/taylor", {"expression": "sin(x)", "center": 0, "order": 5, "eval_point": 0.5})
+        code, tay = _http_json(
+            f"{base}/api/taylor", {"expression": "sin(x)", "center": 0, "order": 5, "eval_point": 0.5}
+        )
         assert code == 200 and tay["bound_holds"] is True
         _assert_valid_png_data_uri(tay["plot"])
 
@@ -94,7 +96,9 @@ def test_cross_os_server_all_endpoints_static_and_security():
         assert code == 200 and mv1["mode"] == "scalar"
         code, mv2 = _http_json(f"{base}/api/multivariable", {"mode": "vector", "fx": "-y", "fy": "x", "fz": "z^2"})
         assert code == 200 and mv2["curl"] == ["0", "0", "2"]
-        code, mv3 = _http_json(f"{base}/api/multivariable", {"mode": "frenet", "rx": "cos(t)", "ry": "sin(t)", "rz": "t"})
+        code, mv3 = _http_json(
+            f"{base}/api/multivariable", {"mode": "frenet", "rx": "cos(t)", "ry": "sin(t)", "rz": "t"}
+        )
         assert code == 200 and mv3["curvature"] == "1/2" and mv3["torsion"] == "1/2"
 
         # 9. ODE (stiff Radau + custom IVP)
@@ -102,7 +106,9 @@ def test_cross_os_server_all_endpoints_static_and_security():
         assert code == 200 and ode1["solver"] == "Radau" and ode1["nfev"] < 200
         _assert_valid_png_data_uri(ode1["plot"])
 
-        code, ode2 = _http_json(f"{base}/api/ode", {"mode": "custom", "rhs": "-2*y + sin(t)", "y0": 1, "t0": 0, "t1": 4})
+        code, ode2 = _http_json(
+            f"{base}/api/ode", {"mode": "custom", "rhs": "-2*y + sin(t)", "y0": 1, "t0": 0, "t1": 4}
+        )
         assert code == 200 and ode2["steps"] > 5
         _assert_valid_png_data_uri(ode2["plot"])
 
@@ -118,7 +124,9 @@ def test_cross_os_server_all_endpoints_static_and_security():
         assert code == 200 and cheb["chebyshev_max_error"] < 0.1
         _assert_valid_png_data_uri(cheb["plot"])
 
-        code, stab = _http_json(f"{base}/api/numerical", {"mode": "stability", "method": "euler", "h": 0.25, "lambda": -10})
+        code, stab = _http_json(
+            f"{base}/api/numerical", {"mode": "stability", "method": "euler", "h": 0.25, "lambda": -10}
+        )
         assert code == 200 and stab["stable"] is False
         _assert_valid_png_data_uri(stab["plot"])
 

@@ -130,7 +130,7 @@ def safe_definite_integral(
 
     pts = [a_sym, *interior, b_sym]
     parts = []
-    for p, q in zip(pts[:-1], pts[1:]):
+    for p, q in zip(pts[:-1], pts[1:], strict=True):
         val = sp.integrate(expr, (var, p, q))
         if val.has(sp.oo, -sp.oo, sp.zoo, sp.nan):
             return {

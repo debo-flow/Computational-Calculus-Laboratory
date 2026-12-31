@@ -37,7 +37,9 @@ def main(argv: list[str] | None = None) -> int:
         default="auto",
         help="auto: native OS window if pywebview is installed, else system browser; server: headless LAN/mobile mode",
     )
-    parser.add_argument("--host", default="127.0.0.1", help="Bind host (use 0.0.0.0 to share with iOS/Android on Wi-Fi)")
+    parser.add_argument(
+        "--host", default="127.0.0.1", help="Bind host (use 0.0.0.0 to share with iOS/Android on Wi-Fi)"
+    )
     parser.add_argument("--port", type=int, default=0, help="Port number (0 = auto-select free port)")
     parser.add_argument("--verbose", action="store_true", help="Print HTTP access logs")
     args = parser.parse_args(argv)
@@ -45,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     port = args.port if args.port > 0 else (8000 if args.mode == "server" else 0)
     server = create_server(host=args.host, port=port, verbose=args.verbose)
     bound_host, bound_port = server.server_address
-    display_host = "127.0.0.1" if bound_host in ("0.0.0.0", "::", "") else bound_host
+    display_host = "127.0.0.1" if bound_host in ("0.0.0.0", "::", "") else bound_host  # noqa: S104
     url = f"http://{display_host}:{bound_port}"
 
     use_webview = False
@@ -85,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     print("=" * 64)
     print("  Computational Calculus Laboratory (Cross-OS Edition)")
     print(f"  Local URL : {url}")
-    if bound_host == "0.0.0.0":
+    if bound_host == "0.0.0.0":  # noqa: S104
         print(f"  Mobile/LAN: http://{_get_lan_ip()}:{bound_port}  (open on iOS/Android)")
     print("  Press Ctrl+C to stop.")
     print("=" * 64)

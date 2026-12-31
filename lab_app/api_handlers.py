@@ -24,7 +24,6 @@ from calculus.core.hardened_engines import (
     taylor_with_lagrange_bound,
 )
 from calculus.symbolic.safe_parser import (
-    ExpressionSecurityError,
     safe_eval_real_1d,
     safe_parse_expression,
 )
@@ -246,7 +245,10 @@ def handle_series(payload: dict[str, Any]) -> dict[str, Any]:
     plot_uri = None
     if len(partial_sums) >= 2:
         fig, ax = create_figure()
-        ax.plot(ks[: len(partial_sums)], partial_sums, marker="o", markersize=3.5, color="#1A73E8", linewidth=1.8, label="Partial Sum $S_N$")
+        ax.plot(
+            ks[: len(partial_sums)], partial_sums, marker="o",
+            markersize=3.5, color="#1A73E8", linewidth=1.8, label="Partial Sum $S_N$",
+        )
         ax.set_xlabel("N")
         ax.set_ylabel("$S_N$")
         ax.set_title("Partial Sums Trajectory")
@@ -330,7 +332,8 @@ def handle_ode(payload: dict[str, Any]) -> dict[str, Any]:
 
         sol = solve_ode_adaptive(stiff_rhs, (0.0, 2.0), [1.0], stiff=stiff)
         err = float(abs(sol.y[0, -1] - np.cos(2.0)))
-        fig = plot_ode_trajectory(sol.t, sol.y[0], title=f"Stiff ODE (lambda={lam:.0f}, {'Radau' if stiff else 'RK45'})")
+        solver_name = "Radau" if stiff else "RK45"
+        fig = plot_ode_trajectory(sol.t, sol.y[0], title=f"Stiff ODE (lambda={lam:.0f}, {solver_name})")
         return {
             "solver": "Radau" if stiff else "RK45",
             "nfev": int(sol.nfev),
@@ -430,7 +433,9 @@ def handle_variations(payload: dict[str, Any]) -> dict[str, Any]:
         "description": desc,
         "latex_lagrangian": rf"L(x, y, y') = {sp.latex(lagrangian)}",
         "latex_el": sp.latex(res["euler_lagrange"]),
-        "latex_beltrami": sp.latex(res["beltrami_first_integral"]) if res["beltrami_first_integral"] is not None else None,
+        "latex_beltrami": (
+            sp.latex(res["beltrami_first_integral"]) if res["beltrami_first_integral"] is not None else None
+        ),
         "latex_solution": sp.latex(res["extremal_solution"]) if res["extremal_solution"] is not None else None,
     }
 
