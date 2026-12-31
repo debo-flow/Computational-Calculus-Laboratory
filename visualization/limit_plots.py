@@ -1,9 +1,11 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from calculus.functions.function_engine import FunctionEngine
 
-def plot_limit(engine: FunctionEngine, limit_point: float, span: float = 5.0, num_points: int = 1000) -> plt.Figure:
+def plot_limit(engine: FunctionEngine, limit_point: float, span: float = 5.0, num_points: int = 1000) -> Figure:
     """
     Visualizes a limit, including the approaching paths and target limit point.
     """
@@ -22,7 +24,7 @@ def plot_limit(engine: FunctionEngine, limit_point: float, span: float = 5.0, nu
     # Mask large values to prevent vertical connecting lines across asymptotes
     y_vals = np.where(np.abs(y_vals) > 1000, np.nan, y_vals)
 
-    fig, ax = plt.subplots(figsize=(9, 6))
+    fig, ax = make_oo_subplots(figsize=(9, 6))
     ax.plot(x_vals, y_vals, label=f'$f(x)$', color='#1f77b4', linewidth=2)
     
     # Limit point vertical guide

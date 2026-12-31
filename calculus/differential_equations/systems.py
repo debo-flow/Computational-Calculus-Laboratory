@@ -1,11 +1,12 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 import numpy as np
 from typing import Dict, Any
 
 def create_numerical_system(exprs: list, vars_str: str):
     variables = sp.symbols(vars_str)
     t = sp.Symbol('t')
-    lambdified = [sp.lambdify((t, *variables), sp.sympify(e), modules=['numpy']) for e in exprs]
+    lambdified = [sp.lambdify((t, *variables), safe_parse(e), modules=['numpy']) for e in exprs]
     def f(t_val, Y_val): return np.array([func(t_val, *Y_val) for func in lambdified])
     return f
 

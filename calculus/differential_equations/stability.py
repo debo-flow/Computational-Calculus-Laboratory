@@ -1,10 +1,11 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 import numpy as np
 
 def analyze_stability(sys_exprs: list, vars_str: str, eq_point: list) -> dict:
     """Jacobian linearization and 2D eigenvalue stability classification."""
     variables = sp.symbols(vars_str)
-    equations = [sp.sympify(e) for e in sys_exprs]
+    equations = [safe_parse(e) for e in sys_exprs]
     J_sym = sp.Matrix([[sp.diff(eq, v) for v in variables] for eq in equations])
     sub_map = dict(zip(variables, eq_point))
     

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computational Calculus Laboratory</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#1a73e8" />
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- Optional KaTeX for crisp LaTeX rendering when online; graceful monospace fallback offline -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">∫</div>
+        <div>
+          <div class="brand-title">Calculus Laboratory</div>
+          <div class="brand-sub">Cross-OS Workstation v3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-group-label">Single-Variable Calculus</div>
+        <button class="nav-btn active" data-panel="limits">Limits &amp; Continuity</button>
+        <button class="nav-btn" data-panel="diff">Differentiation &amp; Extrema</button>
+        <button class="nav-btn" data-panel="integ">Definite &amp; Improper Integrals</button>
+        <button class="nav-btn" data-panel="series">Taylor &amp; Infinite Series</button>
+
+        <div class="nav-group-label">Multivariable &amp; ODEs</div>
+        <button class="nav-btn" data-panel="multi">Multivariable &amp; Vector</button>
+        <button class="nav-btn" data-panel="ode">ODEs &amp; Stiff Systems</button>
+
+        <div class="nav-group-label">Advanced &amp; Scientific</div>
+        <button class="nav-btn" data-panel="tensor">Tensor Geometry &amp; Variations</button>
+        <button class="nav-btn" data-panel="num">Numerical Methods &amp; Stability</button>
+        <button class="nav-btn" data-panel="verify">Verification &amp; Benchmarks</button>
+      </nav>
+
+      <div class="sidebar-footer" id="sysInfo">
+        Zero-eval AST parser • Headless OO plots<br/>
+        Detecting OS runtime...
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-title" id="topbarTitle">Limits &amp; Continuity</div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge" id="osBadge">Cross-OS</span>
+          <button class="icon-btn" id="themeBtn">Toggle Theme</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. LIMITS & CONTINUITY -->
+        <section class="panel active" id="panel-limits">
+          <div class="card">
+            <h2>Limits &amp; Continuity Laboratory</h2>
+            <p class="subtitle">Explicit left/right directional limits, discontinuity classification, and singularity-safe plotting.</p>
+            <div class="form-grid">
+              <div class="field"><label>Expression f(x)</label><input id="lim-expr" value="sin(x)/x" /></div>
+              <div class="field"><label>Point a (supports oo, -oo, pi)</label><input id="lim-pt" value="0" /></div>
+              <div><button class="btn-primary" id="lim-run">Analyze Limit</button></div>
+            </div>
+            <div class="presets">
+              <button class="chip" data-preset="lim" data-expr="sin(x)/x" data-pt="0">sin(x)/x @ 0 (removable)</button>
+              <button class="chip" data-preset="lim" data-expr="Abs(x)/x" data-pt="0">|x|/x @ 0 (jump)</button>
+              <button class="chip" data-preset="lim" data-expr="1/x" data-pt="0">1/x @ 0 (infinite)</button>
+              <button class="chip" data-preset="lim" data-expr="sin(1/x)" data-pt="0">sin(1/x) @ 0 (oscillatory)</button>
+              <button class="chip" data-preset="lim" data-expr="(1 + 1/x)^x" data-pt="oo">(1+1/x)^x @ oo</button>
+            </div>
+          </div>
+          <div id="lim-out"></div>
+        </section>
+
+        <!-- 2. DIFFERENTIATION -->
+        <section class="panel" id="panel-diff">
+          <div class="card">
+            <h2>Differentiation, Critical Points &amp; Extrema</h2>
+            <p class="subtitle">Exact symbolic derivatives f'(x), f''(x), and second-derivative extrema classification.</p>
+            <div class="form-grid">
+              <div class="field"><label>Expression f(x)</label><input id="diff-expr" value="x^3 - 3*x" /></div>
+              <div class="field"><label>Plot x_min</label><input id="diff-xmin" type="number" step="0.5" value="-4" /></div>
+              <div class="field"><label>Plot x_max</label><input id="diff-xmax" type="number" step="0.5" value="4" /></div>
+              <div><button class="btn-primary" id="diff-run">Differentiate</button></div>
+            </div>
+            <div class="presets">
+              <button class="chip" data-preset="diff" data-expr="x^3 - 3*x">x^3 - 3x</button>
+              <button class="chip" data-preset="diff" data-expr="x^4 - 4*x^2">x^4 - 4x^2</button>
+              <button class="chip" data-preset="diff" data-expr="x*exp(-x^2/2)">x·exp(-x^2/2)</button>
+            </div>
+          </div>
+          <div id="diff-out"></div>
+        </section>
+
+        <!-- 3. INTEGRATION -->
+        <section class="panel" id="panel-integ">
+          <div class="card">
+            <h2>Definite &amp; Improper Integrals</h2>
+            <p class="subtitle">Automatic interior-singularity detection and optional Cauchy Principal Value evaluation.</p>
+            <div class="form-grid">
+              <div class="field"><label>Integrand f(x)</label><input id="int-expr" value="1/sqrt(x)" /></div>
+              <div class="field"><label>Lower bound a</label><input id="int-a" value="0" /></div>
+              <div class="field"><label>Upper bound b (supports oo)</label><input id="int-b" value="1" /></div>
+              <div><button class="btn-primary" id="int-run">Integrate</button></div>
+            </div>
+            <label class="checkbox-row"><input type="checkbox" id="int-pv" /> Attempt Cauchy Principal Value across interior poles</label>
+            <div class="presets">
+              <button class="chip" data-preset="int" data-expr="1/sqrt(x)" data-a="0" data-b="1" data-pv="0">1/sqrt(x) on [0,1]</button>
+              <button class="chip" data-preset="int" data-expr="1/x^2" data-a="-1" data-b="1" data-pv="0">1/x^2 on [-1,1] (diverges)</button>
+              <button class="chip" data-preset="int" data-expr="1/x" data-a="-1" data-b="1" data-pv="1">1/x on [-1,1] (Cauchy PV)</button>
+              <button class="chip" data-preset="int" data-expr="exp(-x^2)" data-a="-oo" data-b="oo" data-pv="0">Gaussian (-oo, oo)</button>
+            </div>
+          </div>
+          <div id="int-out"></div>
+        </section>
+
+        <!-- 4. SERIES & TAYLOR -->
+        <section class="panel" id="panel-series">
+          <div class="card">
+            <h2>Taylor Expansions &amp; Infinite Series</h2>
+            <div class="tabs">
+              <button class="tab-btn active" data-subtab="taylor-box" data-group="st">Taylor &amp; Lagrange Remainder</button>
+              <button class="tab-btn" data-subtab="series-box" data-group="st">Infinite Series Convergence</button>
+            </div>
+
+            <div id="taylor-box" data-group-box="st">
+              <div class="form-grid">
+                <div class="field"><label>Function f(x)</label><input id="tay-expr" value="sin(x)" /></div>
+                <div class="field"><label>Center a</label><input id="tay-center" type="number" step="0.1" value="0" /></div>
+                <div class="field"><label>Order n (1–15)</label><input id="tay-order" type="number" min="1" max="15" value="5" /></div>
+                <div class="field"><label>Evaluate at x</label><input id="tay-eval" type="number" step="0.1" value="0.5" /></div>
+                <div><button class="btn-primary" id="tay-run">Expand</button></div>
+              </div>
+              <div id="tay-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="series-box" data-group-box="st" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>Series term a_n (in n)</label><input id="ser-term" value="(-1)^(n+1)/n" /></div>
+                <div class="field"><label>Start index</label><input id="ser-start" type="number" min="0" max="50" value="1" /></div>
+                <div><button class="btn-primary" id="ser-run">Test Convergence</button></div>
+              </div>
+              <div class="presets">
+                <button class="chip" data-preset="ser" data-term="(-1)^(n+1)/n">(-1)^(n+1)/n (conditional)</button>
+                <button class="chip" data-preset="ser" data-term="1/n^2">1/n^2 (p-series)</button>
+                <button class="chip" data-preset="ser" data-term="n/(2*n+1)">n/(2n+1) (divergent)</button>
+                <button class="chip" data-preset="ser" data-term="sin(n)/n">sin(n)/n (guarded Dirichlet)</button>
+              </div>
+              <div id="ser-out" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. MULTIVARIABLE & VECTOR -->
+        <section class="panel" id="panel-multi">
+          <div class="card">
+            <h2>Multivariable &amp; Vector Calculus</h2>
+            <div class="tabs">
+              <button class="tab-btn active" data-subtab="mv-scalar" data-group="mv">Scalar Field (Grad/Hessian)</button>
+              <button class="tab-btn" data-subtab="mv-vector" data-group="mv">3D Vector Field (Div/Curl)</button>
+              <button class="tab-btn" data-subtab="mv-frenet" data-group="mv">Frenet-Serret Space Curve</button>
+            </div>
+
+            <div id="mv-scalar" data-group-box="mv">
+              <div class="form-grid">
+                <div class="field"><label>Scalar field f(x, y)</label><input id="mv-f" value="x^2*y + sin(y)" /></div>
+                <div><button class="btn-primary" id="mv-scalar-run">Compute Grad &amp; Hessian</button></div>
+              </div>
+              <div id="mv-scalar-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="mv-vector" data-group-box="mv" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>Fx(x, y, z)</label><input id="mv-fx" value="-y" /></div>
+                <div class="field"><label>Fy(x, y, z)</label><input id="mv-fy" value="x" /></div>
+                <div class="field"><label>Fz(x, y, z)</label><input id="mv-fz" value="z^2" /></div>
+                <div><button class="btn-primary" id="mv-vector-run">Compute Div &amp; Curl</button></div>
+              </div>
+              <div id="mv-vector-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="mv-frenet" data-group-box="mv" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>x(t)</label><input id="mv-rx" value="cos(t)" /></div>
+                <div class="field"><label>y(t)</label><input id="mv-ry" value="sin(t)" /></div>
+                <div class="field"><label>z(t)</label><input id="mv-rz" value="t" /></div>
+                <div><button class="btn-primary" id="mv-frenet-run">Compute Curvature &amp; Torsion</button></div>
+              </div>
+              <div id="mv-frenet-out" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ODEs & STIFF SYSTEMS -->
+        <section class="panel" id="panel-ode">
+          <div class="card">
+            <h2>ODEs &amp; Stiff Dynamical Systems</h2>
+            <div class="tabs">
+              <button class="tab-btn active" data-subtab="ode-stiff" data-group="ode">Stiff Benchmark (Radau vs RK45)</button>
+              <button class="tab-btn" data-subtab="ode-custom" data-group="ode">Custom 1st-Order IVP</button>
+            </div>
+
+            <div id="ode-stiff" data-group-box="ode">
+              <div class="form-grid">
+                <div class="field"><label>Stiffness λ (1 – 2000)</label><input id="ode-lam" type="number" min="1" max="2000" value="500" /></div>
+                <div class="field"><label>Solver Method</label>
+                  <select id="ode-stiff-sel">
+                    <option value="true" selected>Implicit Radau (Stiff-Safe)</option>
+                    <option value="false">Explicit RK45</option>
+                  </select>
+                </div>
+                <div><button class="btn-primary" id="ode-stiff-run">Solve Stiff IVP</button></div>
+              </div>
+              <div id="ode-stiff-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="ode-custom" data-group-box="ode" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>dy/dt = f(t, y)</label><input id="ode-rhs" value="-2*y + sin(t)" /></div>
+                <div class="field"><label>y(t0)</label><input id="ode-y0" type="number" step="0.1" value="1" /></div>
+                <div class="field"><label>t0</label><input id="ode-t0" type="number" step="0.5" value="0" /></div>
+                <div class="field"><label>t1</label><input id="ode-t1" type="number" step="0.5" value="6" /></div>
+                <div><button class="btn-primary" id="ode-custom-run">Integrate IVP</button></div>
+              </div>
+              <div id="ode-custom-out" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. TENSOR GEOMETRY & VARIATIONS -->
+        <section class="panel" id="panel-tensor">
+          <div class="card">
+            <h2>Tensor Geometry &amp; Calculus of Variations</h2>
+            <div class="tabs">
+              <button class="tab-btn active" data-subtab="tg-box" data-group="tv">Riemannian Geometry (TensorEngine)</button>
+              <button class="tab-btn" data-subtab="var-box" data-group="tv">Calculus of Variations (VariationEngine)</button>
+            </div>
+
+            <div id="tg-box" data-group-box="tv">
+              <div class="form-grid">
+                <div class="field"><label>Riemannian Metric Preset</label>
+                  <select id="tg-preset">
+                    <option value="sphere">2-Sphere (S^2)</option>
+                    <option value="polar">Polar Euclidean Plane (R^2)</option>
+                    <option value="poincare">Poincare Hyperbolic Half-Plane (H^2)</option>
+                  </select>
+                </div>
+                <div><button class="btn-primary" id="tg-run">Compute Curvature Tensors</button></div>
+              </div>
+              <div id="tg-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="var-box" data-group-box="tv" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>Variational Functional Preset</label>
+                  <select id="var-preset">
+                    <option value="natural_bvp">Mixed Dirichlet + Natural BC (L = y'^2/2 + y)</option>
+                    <option value="geodesic">Euclidean Geodesic (L = sqrt(1 + y'^2))</option>
+                    <option value="harmonic">Harmonic Oscillator (L = y'^2/2 - y^2/2)</option>
+                  </select>
+                </div>
+                <div><button class="btn-primary" id="var-run">Derive Euler-Lagrange</button></div>
+              </div>
+              <div id="var-out" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. NUMERICAL METHODS & STABILITY -->
+        <section class="panel" id="panel-num">
+          <div class="card">
+            <h2>Numerical Approximation &amp; Stability Regions</h2>
+            <div class="tabs">
+              <button class="tab-btn active" data-subtab="num-cheb" data-group="num">Chebyshev vs Uniform Interpolation</button>
+              <button class="tab-btn" data-subtab="num-stab" data-group="num">Dahlquist Linear Stability</button>
+            </div>
+
+            <div id="num-cheb" data-group-box="num">
+              <div class="form-grid">
+                <div class="field"><label>Polynomial Degree (2–24)</label><input id="num-deg" type="number" min="2" max="24" value="12" /></div>
+                <div><button class="btn-primary" id="num-cheb-run">Compare Grids</button></div>
+              </div>
+              <div id="num-cheb-out" style="margin-top:16px"></div>
+            </div>
+
+            <div id="num-stab" data-group-box="num" style="display:none">
+              <div class="form-grid">
+                <div class="field"><label>Integrator</label>
+                  <select id="num-method">
+                    <option value="rk4">RK4</option>
+                    <option value="euler">Explicit Euler</option>
+                    <option value="backward_euler">Backward Euler (A-Stable)</option>
+                    <option value="trapezoidal">Trapezoidal (A-Stable)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Step size h</label><input id="num-h" type="number" step="0.05" value="0.25" /></div>
+                <div class="field"><label>Eigenvalue λ</label><input id="num-lam" type="number" step="1" value="-10" /></div>
+                <div><button class="btn-primary" id="num-stab-run">Plot Stability Region</button></div>
+              </div>
+              <div id="num-stab-out" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. VERIFICATION & BENCHMARKS -->
+        <section class="panel" id="panel-verify">
+          <div class="card">
+            <h2>Automated Verification &amp; Live Benchmarks</h2>
+            <p class="subtitle">Executes symbolic + numerical identity baselines and measures live caching, stiff ODE, and headless render speed.</p>
+            <button class="btn-primary" id="verify-run">Run Verification &amp; Benchmark Suite</button>
+          </div>
+          <div id="verify-out"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

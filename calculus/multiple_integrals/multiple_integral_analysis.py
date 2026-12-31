@@ -1,6 +1,6 @@
 import numpy as np
 import sympy as sp
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Tuple
 from calculus.multivariable.multivariable_engine import MultivariableEngine
 from numerical.validation import calculate_absolute_error, calculate_relative_error
 

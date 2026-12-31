@@ -1,11 +1,13 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from typing import List, Dict, Any
 from calculus.functions.function_engine import FunctionEngine
 from calculus.integration.integral_analysis import compute_riemann_sum
 
-def plot_definite_integral_area(engine: FunctionEngine, a: float, b: float, num_points: int = 600) -> plt.Figure:
+def plot_definite_integral_area(engine: FunctionEngine, a: float, b: float, num_points: int = 600) -> Figure:
     """
     Plots f(x) and shades signed area (green for f(x) >= 0, red for f(x) < 0).
     """
@@ -19,7 +21,7 @@ def plot_definite_integral_area(engine: FunctionEngine, a: float, b: float, num_
         y_vals = np.full_like(x_vals, y_vals)
     y_vals = np.where(np.abs(y_vals) > 500, np.nan, y_vals)
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.plot(x_vals, y_vals, label=f'$f(x) = {sp.latex(engine.expression)}$', color='#1f77b4', linewidth=2)
 
     # Shading integration interval
@@ -42,7 +44,7 @@ def plot_definite_integral_area(engine: FunctionEngine, a: float, b: float, num_
     ax.legend()
     return fig
 
-def plot_riemann_rectangles(engine: FunctionEngine, a: float, b: float, n: int, method: str = 'midpoint') -> plt.Figure:
+def plot_riemann_rectangles(engine: FunctionEngine, a: float, b: float, n: int, method: str = 'midpoint') -> Figure:
     """
     Visualizes Riemann approximation rectangles against the continuous curve.
     """
@@ -57,7 +59,7 @@ def plot_riemann_rectangles(engine: FunctionEngine, a: float, b: float, n: int, 
     if np.isscalar(y_vals):
         y_vals = np.full_like(x_vals, y_vals)
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.plot(x_vals, y_vals, color='#1f77b4', linewidth=2, label='$f(x)$')
 
     # Draw rectangles
@@ -79,7 +81,7 @@ def plot_riemann_rectangles(engine: FunctionEngine, a: float, b: float, n: int, 
     ax.legend()
     return fig
 
-def plot_area_between_curves(engine1: FunctionEngine, engine2: FunctionEngine, a: float, b: float) -> plt.Figure:
+def plot_area_between_curves(engine1: FunctionEngine, engine2: FunctionEngine, a: float, b: float) -> Figure:
     """
     Visualizes the bounded region between two intersecting or non-intersecting curves.
     """
@@ -92,7 +94,7 @@ def plot_area_between_curves(engine1: FunctionEngine, engine2: FunctionEngine, a
     if np.isscalar(y1): y1 = np.full_like(x_vals, y1)
     if np.isscalar(y2): y2 = np.full_like(x_vals, y2)
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.plot(x_vals, y1, label=f'$f(x) = {sp.latex(engine1.expression)}$', color='#1f77b4', linewidth=2)
     ax.plot(x_vals, y2, label=f'$g(x) = {sp.latex(engine2.expression)}$', color='#d62728', linewidth=2)
 
@@ -114,11 +116,11 @@ def plot_area_between_curves(engine1: FunctionEngine, engine2: FunctionEngine, a
     ax.legend()
     return fig
 
-def plot_riemann_convergence(n_values: List[int], errors: List[float]) -> plt.Figure:
+def plot_riemann_convergence(n_values: List[int], errors: List[float]) -> Figure:
     """
     Log-log error plot demonstrating algebraic convergence O(1/n) or O(1/n^2).
     """
-    fig, ax = plt.subplots(figsize=(8, 4))
+    fig, ax = make_oo_subplots(figsize=(8, 4))
     ax.loglog(n_values, errors, marker='o', color='crimson', linewidth=2, label='Midpoint Error')
     ax.set_title("Riemann Sum Convergence: Error vs Subintervals (n)", fontsize=13)
     ax.set_xlabel("Subintervals (n)", fontsize=11)

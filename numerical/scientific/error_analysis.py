@@ -1,4 +1,5 @@
 import numpy as np
+from calculus.symbolic.expression_parser import safe_parse
 import sympy as sp
 from typing import Dict, List
 
@@ -8,7 +9,7 @@ def compute_condition_number(expr_str: str, point: float) -> Dict:
     Relative Condition K = |x * f'(x) / f(x)|
     """
     x = sp.Symbol('x')
-    f = sp.sympify(expr_str)
+    f = safe_parse(expr_str)
     df = sp.diff(f, x)
     
     f_val = float(f.subs(x, point).evalf())

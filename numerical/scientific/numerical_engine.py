@@ -12,7 +12,7 @@ def solve_1d_heat_pde(L: float, T: float, Nx: int, Nt: int, alpha: float) -> Dic
     
     # CFL Condition for explicit FTCS scheme
     cfl = alpha * dt / (dx**2)
-    stable = cfl <= 0.5
+    stable = bool(cfl <= 0.5)
     
     u = np.sin(np.pi * x / L) # Initial condition: u(x,0) = sin(pi*x/L)
     u_history = [u.copy()]

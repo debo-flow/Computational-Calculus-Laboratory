@@ -1,0 +1,16 @@
+{
+  "name": "Computational Calculus Laboratory",
+  "short_name": "CalcLab",
+  "description": "Cross-OS symbolic and numerical computational calculus workstation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1a73e8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

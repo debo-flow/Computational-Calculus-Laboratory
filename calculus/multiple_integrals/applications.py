@@ -31,7 +31,7 @@ def compute_lamina_properties(density_expr: str, x_bnds: Tuple[Any, Any], y_bnds
     return {
         "Status": "Success",
         "Mass (M)": M,
-        "Centroid (x_bar, y_bar)": (x_bar, y_bar),
+        "Centroid (x_bar, y_bar)": (float(x_bar.evalf()) if x_bar.is_number and x_bar.is_real else x_bar, float(y_bar.evalf()) if y_bar.is_number and y_bar.is_real else y_bar),
         "Moment M_x": M_x,
         "Moment M_y": M_y,
         "Inertia I_x": I_x,

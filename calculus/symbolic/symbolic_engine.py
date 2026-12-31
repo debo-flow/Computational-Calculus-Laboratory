@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any
 from .expression_parser import safe_parse
 from .algebra import algebraic_manipulate
@@ -25,7 +26,7 @@ class CASRouter:
     @staticmethod
     def inequalities(ineq_str: str) -> Dict:
         # Use sympify directly here to handle <, >, <= operators natively
-        return solve_inequality(sp.sympify(ineq_str.replace("^", "**")))
+        return solve_inequality(safe_parse(ineq_str.replace("^", "**")))
 
     @staticmethod
     def calculus_route(operation: str, expr_str: str, var_str: str, **kwargs) -> Any:

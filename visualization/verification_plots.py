@@ -1,9 +1,11 @@
-import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
+
 import numpy as np
 
-def plot_error_scaling(step_sizes: list, errors: list, theoretical_order: int = None) -> plt.Figure:
+def plot_error_scaling(step_sizes: list, errors: list, theoretical_order: int = None) -> Figure:
     """Log-Log plot demonstrating empirical numerical convergence rates."""
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = make_oo_subplots(figsize=(8, 5))
     
     ax.loglog(step_sizes, errors, marker='o', color='blue', label='Observed Error')
     
@@ -21,12 +23,12 @@ def plot_error_scaling(step_sizes: list, errors: list, theoretical_order: int = 
     
     return fig
 
-def plot_benchmark_scaling(scaling_data: list, x_key: str = "Degree", y_key: str = "Runtime (s)") -> plt.Figure:
+def plot_benchmark_scaling(scaling_data: list, x_key: str = "Degree", y_key: str = "Runtime (s)") -> Figure:
     """Plots computational scaling benchmarks."""
     x_vals = [d[x_key] for d in scaling_data]
     y_vals = [d[y_key] for d in scaling_data]
     
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = make_oo_subplots(figsize=(8, 5))
     ax.plot(x_vals, y_vals, marker='s', color='purple', linewidth=2)
     ax.set_title(f"Computational Scaling: {y_key} vs {x_key}")
     ax.set_xlabel(x_key)

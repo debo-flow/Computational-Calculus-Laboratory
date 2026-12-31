@@ -1,8 +1,9 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
 
-def plot_cubic_spline(x_data: list, y_data: list, x_eval: list, y_eval: list) -> plt.Figure:
-    fig, ax = plt.subplots(figsize=(9, 5))
+def plot_cubic_spline(x_data: list, y_data: list, x_eval: list, y_eval: list) -> Figure:
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.scatter(x_data, y_data, color='red', zorder=5, label='Discrete Data Nodes')
     ax.plot(x_eval, y_eval, color='blue', label='Cubic Spline Interpolation')
     ax.set_title("Interpolation: Natural Cubic Spline")
@@ -10,8 +11,8 @@ def plot_cubic_spline(x_data: list, y_data: list, x_eval: list, y_eval: list) ->
     ax.legend()
     return fig
 
-def plot_pde_evolution(x_grid: list, u_history: list) -> plt.Figure:
-    fig, ax = plt.subplots(figsize=(9, 5))
+def plot_pde_evolution(x_grid: list, u_history: list) -> Figure:
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     
     # Plot initial, mid, and final states
     ax.plot(x_grid, u_history[0], label='t=0 (Initial Condition)', linestyle='--')

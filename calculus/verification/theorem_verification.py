@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict
 
 def verify_greens_theorem(P_str: str, Q_str: str, x_bnds: tuple, y_bnds: tuple) -> Dict:
@@ -7,7 +8,7 @@ def verify_greens_theorem(P_str: str, Q_str: str, x_bnds: tuple, y_bnds: tuple) 
     Restricted to rectangular domains for automated benchmark simplicity.
     """
     x, y = sp.symbols('x y')
-    P, Q = sp.sympify(P_str), sp.sympify(Q_str)
+    P, Q = safe_parse(P_str), safe_parse(Q_str)
     
     # 1. Double Integral (RHS)
     curl_2d = sp.diff(Q, x) - sp.diff(P, y)

@@ -1,37 +1,23 @@
-import argparse
-import json
-from calculus.core.calculus_engine import CalculusEngine
-from calculus.core.pipeline import master_calculus_workflow
+#!/usr/bin/env python3
+"""
+Computational Calculus Laboratory — Cross-OS Entrypoint (Windows, macOS, Linux, iOS/Android PWA).
+Zero Streamlit required.
 
-def main():
-    parser = argparse.ArgumentParser(description="Computational Calculus Laboratory CLI")
-    subparsers = parser.add_subparsers(dest="command", help="Available mathematical commands")
+Usage:
+  python app.py                   # Native desktop window (with pywebview) or auto-opens browser
+  python app.py --mode browser    # Open in default web browser
+  python app.py --mode server --host 0.0.0.0 --port 8000   # Serve on LAN for iOS/Android/iPad
+"""
+from __future__ import annotations
 
-    # Workflow Command
-    pipe_parser = subparsers.add_parser("analyze", help="Run master workflow on an expression")
-    pipe_parser.add_argument("expression", type=str, help="Mathematical expression")
+import sys
+from pathlib import Path
 
-    # Calculus Commands
-    diff_parser = subparsers.add_parser("diff", help="Differentiate an expression")
-    diff_parser.add_argument("expression", type=str)
-    diff_parser.add_argument("--var", type=str, default="x")
+_ROOT = str(Path(__file__).resolve().parent)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
-    int_parser = subparsers.add_parser("int", help="Integrate an expression")
-    int_parser.add_argument("expression", type=str)
-    int_parser.add_argument("--var", type=str, default="x")
-    
-    args = parser.parse_args()
-    engine = CalculusEngine()
-
-    if args.command == "analyze":
-        report = master_calculus_workflow(args.expression)
-        print(json.dumps(report, indent=4))
-    elif args.command == "diff":
-        print(f"Derivative: {engine.differentiate(args.expression, args.var)}")
-    elif args.command == "int":
-        print(f"Integral: {engine.integrate(args.expression, args.var)}")
-    else:
-        parser.print_help()
+from lab_app.launcher import main  # noqa: E402
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Union, List
 
 class MultivariableEngine:
@@ -6,7 +7,7 @@ class MultivariableEngine:
     def __init__(self, expr_str: str, vars_str: str = "x, y"):
         self.vars = tuple(sp.symbols(vars_str))
         try:
-            self.expression = sp.sympify(expr_str.replace('^', '**'))
+            self.expression = safe_parse(expr_str.replace('^', '**'))
         except Exception as e:
             raise ValueError(f"Invalid multivariable expression: {e}")
 

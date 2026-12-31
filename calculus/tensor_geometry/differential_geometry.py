@@ -1,10 +1,11 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any
 
 def compute_surface_geometry(x_str: str, y_str: str, z_str: str, uv_vars: str) -> Dict[str, Any]:
     """Computes First and Second Fundamental Forms, Gaussian (K) and Mean (H) Curvature."""
     u, v = sp.symbols(uv_vars)
-    r = sp.Matrix([sp.sympify(x_str), sp.sympify(y_str), sp.sympify(z_str)])
+    r = sp.Matrix([safe_parse(x_str), safe_parse(y_str), safe_parse(z_str)])
     
     r_u = sp.diff(r, u)
     r_v = sp.diff(r, v)

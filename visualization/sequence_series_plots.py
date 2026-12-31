@@ -1,14 +1,16 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 from typing import List, Dict
 
-def plot_sequence_and_series(data: List[Dict]) -> plt.Figure:
+def plot_sequence_and_series(data: List[Dict]) -> Figure:
     """Plots the discrete sequence terms (a_n) and partial sums (S_n)."""
     n_vals = [d["n"] for d in data]
     a_vals = [d["a_n"] for d in data]
     s_vals = [d["S_n (Partial Sum)"] for d in data]
 
-    fig, ax = plt.subplots(figsize=(10, 5))
+    fig, ax = make_oo_subplots(figsize=(10, 5))
     
     # Discrete points for sequence
     ax.scatter(n_vals, a_vals, color='blue', label='$a_n$ (Sequence Terms)', zorder=3)

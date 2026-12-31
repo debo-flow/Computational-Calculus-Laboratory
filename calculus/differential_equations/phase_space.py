@@ -1,4 +1,5 @@
 import numpy as np
+from calculus.symbolic.expression_parser import safe_parse
 import sympy as sp
 
 def compute_phase_data(sys_exprs: list, vars_str: str, x_range: tuple, y_range: tuple, res: int = 25):
@@ -6,8 +7,8 @@ def compute_phase_data(sys_exprs: list, vars_str: str, x_range: tuple, y_range: 
     variables = sp.symbols(vars_str)
     X, Y = np.meshgrid(np.linspace(*x_range, res), np.linspace(*y_range, res))
     
-    u_lam = sp.lambdify(variables, sp.sympify(sys_exprs[0]), modules=['numpy'])
-    v_lam = sp.lambdify(variables, sp.sympify(sys_exprs[1]), modules=['numpy'])
+    u_lam = sp.lambdify(variables, safe_parse(sys_exprs[0]), modules=['numpy'])
+    v_lam = sp.lambdify(variables, safe_parse(sys_exprs[1]), modules=['numpy'])
     
     U, V = u_lam(X, Y), v_lam(X, Y)
     

@@ -47,7 +47,8 @@ class NumericalIntegrationEngine:
             "Approximation": res.get("Approximation", "N/A"),
             "Reference Exact": exact if exact is not None else "N/A",
             "Evaluations": res.get("Evaluations", "N/A"),
-            "Status": res.get("Status", "Failed")
+            "Status": res.get("Status", "Failed"),
+            **({"Reason": res["Reason"]} if "Reason" in res else {})
         }
         
         if exact is not None and res.get("Status") == "Success":
@@ -70,7 +71,8 @@ class NumericalIntegrationEngine:
         """Integrates sampled data using non-uniform trapezoidal rule (NumPy trapz)."""
         if len(x_data) != len(y_data) or len(x_data) < 2:
             raise ValueError("Invalid data lengths.")
-        return float(np.trapz(y_data, x_data))
+        trap_fn = getattr(np, "trapezoid", getattr(np, "trapz", None))
+        return float(trap_fn(y_data, x_data))
 
     def cumulative_integration(self, a: float, b: float, n: int) -> Dict[str, List[float]]:
         """Numerically constructs F(x) = ∫_a^x f(t) dt over a grid."""

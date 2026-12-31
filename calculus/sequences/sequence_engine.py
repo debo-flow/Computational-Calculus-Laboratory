@@ -1,14 +1,16 @@
 import sympy as sp
 from typing import List, Dict, Union
+from calculus.symbolic.expression_parser import safe_parse
+
 
 class SequenceEngine:
     """Core engine representing a discrete mathematical sequence a_n = f(n)."""
-    def __init__(self, expr_str: str, var_name: str = 'n'):
+    def __init__(self, expr_str: str, var_name: str = "n"):
         self.n = sp.Symbol(var_name, integer=True, positive=True)
         try:
-            self.expression = sp.sympify(expr_str.replace('^', '**'))
+            self.expression = safe_parse(expr_str, symbol_overrides={var_name: self.n})
         except Exception as e:
-            raise ValueError(f"Invalid sequence expression: {e}")
+            raise ValueError(f"Invalid sequence expression: {e}") from e
 
     def generate_terms(self, start: int, count: int) -> List[Dict[str, Union[int, sp.Expr, float]]]:
         """Generates exact and numerical terms for the sequence."""
@@ -21,6 +23,6 @@ class SequenceEngine:
 
     def get_subsequence(self, transform_str: str):
         """Creates a new SequenceEngine based on an index transformation (e.g., '2*n')."""
-        trans = sp.sympify(transform_str.replace('^', '**'))
+        trans = safe_parse(transform_str, symbol_overrides={self.n.name: self.n})
         new_expr = self.expression.subs(self.n, trans)
-        return SequenceEngine(str(new_expr))
+        return SequenceEngine(str(new_expr), var_name=self.n.name)

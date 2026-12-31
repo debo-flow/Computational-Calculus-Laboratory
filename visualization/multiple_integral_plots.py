@@ -1,11 +1,13 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from calculus.multivariable.multivariable_engine import MultivariableEngine
 
-def plot_double_integral_region(x_bnds: tuple, y_bnds: tuple) -> plt.Figure:
+def plot_double_integral_region(x_bnds: tuple, y_bnds: tuple) -> Figure:
     """Visualizes a 2D rectangular integration domain."""
-    fig, ax = plt.subplots(figsize=(6, 6))
+    fig, ax = make_oo_subplots(figsize=(6, 6))
     
     x = [x_bnds[0], x_bnds[1], x_bnds[1], x_bnds[0], x_bnds[0]]
     y = [y_bnds[0], y_bnds[0], y_bnds[1], y_bnds[1], y_bnds[0]]
@@ -20,9 +22,9 @@ def plot_double_integral_region(x_bnds: tuple, y_bnds: tuple) -> plt.Figure:
     ax.legend()
     return fig
 
-def plot_monte_carlo_samples(engine: MultivariableEngine, x_bnds: tuple, y_bnds: tuple, mc_data: dict) -> plt.Figure:
+def plot_monte_carlo_samples(engine: MultivariableEngine, x_bnds: tuple, y_bnds: tuple, mc_data: dict) -> Figure:
     """Plots random Monte Carlo sampling points over the domain."""
-    fig, ax = plt.subplots(figsize=(7, 6))
+    fig, ax = make_oo_subplots(figsize=(7, 6))
     
     # Plot Region
     x = [x_bnds[0], x_bnds[1], x_bnds[1], x_bnds[0], x_bnds[0]]

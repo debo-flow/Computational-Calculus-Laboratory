@@ -1,4 +1,5 @@
 import sympy as sp
+from typing import List
 
 def compute_christoffel_symbols(g: sp.Matrix, g_inv: sp.Matrix, vars_sym: List[sp.Symbol]) -> list:
     """Γ^k_ij = 1/2 * g^{kl} (∂_i g_{jl} + ∂_j g_{il} - ∂_l g_{ij})"""

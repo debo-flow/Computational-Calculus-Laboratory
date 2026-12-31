@@ -3,7 +3,7 @@ from scipy import linalg
 from typing import Dict, Any
 
 def analyze_svd(matrix_data: list) -> Dict[str, Any]:
-    """Computes Singular Value Decomposition A = U \Sigma V^T."""
+    r"""Computes Singular Value Decomposition A = U \Sigma V^T."""
     A = np.array(matrix_data, dtype=float)
     U, s, Vh = linalg.svd(A)
     
@@ -23,7 +23,7 @@ def analyze_svd(matrix_data: list) -> Dict[str, Any]:
     }
 
 def analyze_eigen(matrix_data: list) -> Dict[str, Any]:
-    """Computes eigenvalues and eigenvectors, calculating the residual ||Av - \lambda v||."""
+    r"""Computes eigenvalues and eigenvectors, calculating the residual ||Av - \lambda v||."""
     A = np.array(matrix_data, dtype=complex)
     eigenvalues, eigenvectors = linalg.eig(A)
     

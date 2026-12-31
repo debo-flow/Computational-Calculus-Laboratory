@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any
 
 def evaluate_improper_integral(expr_str: str, a_val: Any, b_val: Any) -> Dict[str, Any]:
@@ -8,11 +9,11 @@ def evaluate_improper_integral(expr_str: str, a_val: Any, b_val: Any) -> Dict[st
     """
     x = sp.Symbol('x')
     try:
-        expr = sp.sympify(expr_str.replace('^', '**'))
+        expr = safe_parse(expr_str.replace('^', '**'))
         
         # Parse infinite bounds
-        a = sp.oo if str(a_val).lower() in ['inf', 'oo', 'infinity'] else (-sp.oo if str(a_val).lower() in ['-inf', '-oo', '-infinity'] else sp.sympify(a_val))
-        b = sp.oo if str(b_val).lower() in ['inf', 'oo', 'infinity'] else (-sp.oo if str(b_val).lower() in ['-inf', '-oo', '-infinity'] else sp.sympify(b_val))
+        a = sp.oo if str(a_val).lower() in ['inf', 'oo', 'infinity'] else (-sp.oo if str(a_val).lower() in ['-inf', '-oo', '-infinity'] else safe_parse(a_val))
+        b = sp.oo if str(b_val).lower() in ['inf', 'oo', 'infinity'] else (-sp.oo if str(b_val).lower() in ['-inf', '-oo', '-infinity'] else safe_parse(b_val))
 
         result = sp.integrate(expr, (x, a, b))
 

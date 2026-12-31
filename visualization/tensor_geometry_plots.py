@@ -1,19 +1,22 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+from calculus.symbolic.expression_parser import safe_parse
+
 from mpl_toolkits.mplot3d import Axes3D
 import sympy as sp
 from numerical.ode_solvers import solve_adaptive
 
-def plot_surface_with_curvature(x_str: str, y_str: str, z_str: str, uv_vars: str, u_bounds: tuple, v_bounds: tuple, K_expr: sp.Expr) -> plt.Figure:
+def plot_surface_with_curvature(x_str: str, y_str: str, z_str: str, uv_vars: str, u_bounds: tuple, v_bounds: tuple, K_expr: sp.Expr) -> Figure:
     """Plots a 3D parametrized surface, color-mapped by its scalar Gaussian Curvature K."""
     u, v = sp.symbols(uv_vars)
     u_vals = np.linspace(u_bounds[0], u_bounds[1], 40)
     v_vals = np.linspace(v_bounds[0], v_bounds[1], 40)
     U, V = np.meshgrid(u_vals, v_vals)
     
-    x_lam = sp.lambdify((u, v), sp.sympify(x_str), modules=['numpy'])
-    y_lam = sp.lambdify((u, v), sp.sympify(y_str), modules=['numpy'])
-    z_lam = sp.lambdify((u, v), sp.sympify(z_str), modules=['numpy'])
+    x_lam = sp.lambdify((u, v), safe_parse(x_str), modules=['numpy'])
+    y_lam = sp.lambdify((u, v), safe_parse(y_str), modules=['numpy'])
+    z_lam = sp.lambdify((u, v), safe_parse(z_str), modules=['numpy'])
     K_lam = sp.lambdify((u, v), K_expr, modules=['numpy'])
     
     X, Y, Z = x_lam(U, V), y_lam(U, V), z_lam(U, V)
@@ -22,7 +25,7 @@ def plot_surface_with_curvature(x_str: str, y_str: str, z_str: str, uv_vars: str
     K_vals = K_lam(U, V)
     if np.isscalar(K_vals): K_vals = np.full_like(X, K_vals)
     
-    fig = plt.figure(figsize=(10, 7))
+    fig = make_oo_figure(figsize=(10, 7))
     ax = fig.add_subplot(111, projection='3d')
     
     # Normalize curvature for colormap

@@ -18,6 +18,6 @@ def vector_line_integral(field: VectorFieldEngine, curve: VectorFunctionEngine, 
     try:
         exact_val = sp.integrate(dot_prod, (t, t_a, t_b))
         num_val = float(exact_val.evalf()) if exact_val.is_real else "N/A"
-        return {"Integrand (F·dr)": dot_prod, "Exact": exact_val, "Numerical": num_val}
+        return {"Status": "Success", "Integrand (F·dr)": dot_prod, "Exact": exact_val, "Numerical": num_val}
     except Exception as e:
         return {"Status": "Failed", "Error": str(e)}

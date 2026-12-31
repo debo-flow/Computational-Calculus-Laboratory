@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from calculus.functions.function_engine import FunctionEngine
 from calculus.continuity.continuity_engine import ContinuityEngine
 
@@ -8,7 +9,7 @@ def analyze_differentiability(engine: FunctionEngine, point: float) -> dict:
     
     x = engine.x
     f = engine.expression
-    a = sp.sympify(point)
+    a = safe_parse(point)
     
     # Difference quotient: (f(x) - f(a)) / (x - a)
     diff_quotient = (f - f.subs(x, a)) / (x - a)

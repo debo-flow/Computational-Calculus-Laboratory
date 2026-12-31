@@ -1,16 +1,18 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 from typing import List, Dict
 from calculus.functions.function_engine import FunctionEngine
 from numerical.differentiation.derivative_approximations import apply_stencil
 from numerical.differentiation.finite_difference import STENCILS
 
-def plot_error_vs_stepsize(results: List[Dict]) -> plt.Figure:
+def plot_error_vs_stepsize(results: List[Dict]) -> Figure:
     """Plots a log-log graph of Absolute Error vs h to show the classic 'V' shape."""
     h_vals = [r["h"] for r in results if isinstance(r["Abs Error"], float) and r["Abs Error"] > 0]
     e_vals = [r["Abs Error"] for r in results if isinstance(r["Abs Error"], float) and r["Abs Error"] > 0]
     
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     if not h_vals:
         ax.text(0.5, 0.5, "Insufficient valid data for log-log plot", ha='center')
         return fig
@@ -32,7 +34,7 @@ def plot_error_vs_stepsize(results: List[Dict]) -> plt.Figure:
     ax.legend()
     return fig
 
-def plot_noisy_derivative(engine: FunctionEngine, x_start: float, x_end: float, noise_magnitude: float = 0.05) -> plt.Figure:
+def plot_noisy_derivative(engine: FunctionEngine, x_start: float, x_end: float, noise_magnitude: float = 0.05) -> Figure:
     """Demonstrates how numerical differentiation dangerously amplifies noise."""
     x_vals = np.linspace(x_start, x_end, 100)
     h = x_vals[1] - x_vals[0]
@@ -50,7 +52,7 @@ def plot_noisy_derivative(engine: FunctionEngine, x_start: float, x_end: float, 
     dy_exact = np.gradient(y_exact, h)
     dy_noisy = np.gradient(y_noisy, h)
     
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    fig, (ax1, ax2) = make_oo_subplots(1, 2, figsize=(12, 5))
     
     ax1.plot(x_vals, y_exact, label="Original f(x)", color="black", linewidth=2)
     ax1.scatter(x_vals, y_noisy, label="Noisy f(x)", color="red", alpha=0.5, s=10)

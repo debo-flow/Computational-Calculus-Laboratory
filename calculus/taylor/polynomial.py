@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any, List
 from calculus.functions.function_engine import FunctionEngine
 
@@ -7,7 +8,7 @@ class TaylorPolynomial:
     def __init__(self, engine: FunctionEngine, a: float):
         self.engine = engine
         self.x = engine.x
-        self.a = sp.sympify(a)
+        self.a = safe_parse(a)
         
         # Cache to prevent repeated symbolic differentiation
         self.derivatives = {0: engine.expression}

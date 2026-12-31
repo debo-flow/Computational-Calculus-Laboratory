@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 import numpy as np
 from typing import Dict, Any, List, Tuple
 from calculus.functions.function_engine import FunctionEngine
@@ -148,8 +149,8 @@ def integration_by_parts(u_str: str, dv_str: str) -> Dict[str, Any]:
     Demonstrates ∫ u dv = uv - ∫ v du symbolically.
     """
     x = sp.Symbol('x')
-    u = sp.sympify(u_str)
-    dv = sp.sympify(dv_str)
+    u = safe_parse(u_str)
+    dv = safe_parse(dv_str)
     
     du = sp.diff(u, x)
     v = sp.integrate(dv, x)
@@ -172,7 +173,7 @@ def partial_fractions_decomposition(rational_str: str) -> Dict[str, Any]:
     Decomposes a rational function into partial fractions and integrates each term.
     """
     x = sp.Symbol('x')
-    expr = sp.sympify(rational_str)
+    expr = safe_parse(rational_str)
     decomp = sp.apart(expr, x)
     antiderivative = sp.integrate(decomp, x)
 

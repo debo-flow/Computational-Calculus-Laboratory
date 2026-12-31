@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Union
 from .multivariable_engine import MultivariableEngine
 
@@ -8,8 +9,8 @@ def double_integral_rectangular(engine: MultivariableEngine, x_bounds: tuple, y_
         return {"Status": "Only 2D scalar fields supported."}
         
     x, y = engine.vars
-    a, b = sp.sympify(x_bounds[0]), sp.sympify(x_bounds[1])
-    c, d = sp.sympify(y_bounds[0]), sp.sympify(y_bounds[1])
+    a, b = safe_parse(x_bounds[0]), safe_parse(x_bounds[1])
+    c, d = safe_parse(y_bounds[0]), safe_parse(y_bounds[1])
     
     try:
         inner_int = sp.integrate(engine.expression, (x, a, b))

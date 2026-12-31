@@ -1,10 +1,11 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any, Tuple
 
 def analyze_2d_region(x_bounds: Tuple[Any, Any], y_bounds: Tuple[Any, Any], x_var: sp.Symbol, y_var: sp.Symbol) -> Dict[str, Any]:
     """Analyzes the integration region (rectangular, x-simple, or y-simple)."""
-    x_lower, x_upper = sp.sympify(x_bounds[0]), sp.sympify(x_bounds[1])
-    y_lower, y_upper = sp.sympify(y_bounds[0]), sp.sympify(y_bounds[1])
+    x_lower, x_upper = safe_parse(x_bounds[0]), safe_parse(x_bounds[1])
+    y_lower, y_upper = safe_parse(y_bounds[0]), safe_parse(y_bounds[1])
     
     is_x_constant = x_lower.is_number and x_upper.is_number
     is_y_constant = y_lower.is_number and y_upper.is_number

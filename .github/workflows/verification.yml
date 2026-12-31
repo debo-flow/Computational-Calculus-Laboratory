@@ -1,0 +1,46 @@
+name: Cross-OS Verification & Quality Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint and static security check (Ruff)
+        run: ruff check app.py lab_app calculus/symbolic/safe_parser.py calculus/core/sandbox.py calculus/core/hardened_engines.py visualization/headless_plotting.py tests/test_cross_os_app.py tests/test_security_parser.py tests/test_math_hardening.py tests/test_stubs_complete.py tests/test_visualization_headless.py
+
+      - name: Guard against stubs, non-ASCII paths, and Streamlit regressions
+        run: |
+          python -c "import pathlib, sys; bad=[p for p in pathlib.Path('.').rglob('*') if any(ord(c)>127 for c in str(p))]; stubs=[p for p in pathlib.Path('.').rglob('*.py') if p.name!='__init__.py' and '.venv' not in p.parts and p.stat().st_size<=1]; st=[p for p in pathlib.Path('.').rglob('*.py') if 'import streamlit' in p.read_text(encoding='utf-8', errors='ignore')]; sys.exit(1) if (bad or stubs or st) else print('Cross-OS Hygiene OK')"
+
+      - name: Run full verification suite (math, security, plots, Cross-OS HTTP API)
+        env:
+          MPLBACKEND: Agg
+        run: pytest --cov=calculus --cov=numerical --cov=visualization --cov=lab_app --cov-report=term-missing

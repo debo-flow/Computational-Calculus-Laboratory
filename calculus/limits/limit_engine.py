@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Union, Tuple
 from calculus.functions.function_engine import FunctionEngine
 
@@ -22,7 +23,7 @@ class LimitEngine:
             elif str(point).lower() in ['-inf', '-oo', '-infinity']:
                 a = -sp.oo
             else:
-                a = sp.sympify(point)
+                a = safe_parse(point)
 
             results = {}
             
@@ -33,9 +34,14 @@ class LimitEngine:
                 results['Right-Hand Limit'] = lim
                 results['Two-Sided Limit'] = lim
             else:
-                # Calculate directional limits
-                lhl = sp.limit(self.expr, self.x, a, dir='-')
-                rhl = sp.limit(self.expr, self.x, a, dir='+')
+                # Calculate directional limits (use eps-shift for Piecewise so SymPy 1.14+ resolves deleted neighborhoods)
+                if self.expr.has(sp.Piecewise):
+                    eps = sp.Symbol("_eps", positive=True)
+                    lhl = sp.limit(self.expr.subs(self.x, a - eps), eps, 0, dir='+')
+                    rhl = sp.limit(self.expr.subs(self.x, a + eps), eps, 0, dir='+')
+                else:
+                    lhl = sp.limit(self.expr, self.x, a, dir='-')
+                    rhl = sp.limit(self.expr, self.x, a, dir='+')
                 
                 results['Left-Hand Limit'] = lhl
                 results['Right-Hand Limit'] = rhl

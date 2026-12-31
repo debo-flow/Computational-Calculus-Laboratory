@@ -17,7 +17,7 @@ def test_euler_lagrange_shortest_path():
     el_data = derive_euler_lagrange(fnc)
     lhs = el_data["EL Equation"].lhs
     # Note: d/dx(yp / sqrt(1+yp^2)) simplifies to y'' / (yp^2+1)^(3/2). Numerator must be 0.
-    assert "ypp" in str(lhs)
+    assert ("ypp" in str(lhs) or "Derivative(y(x), (x, 2))" in str(lhs))
 
 def test_first_variation():
     fnc = Functional("yp**2")

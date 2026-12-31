@@ -1,4 +1,5 @@
 import sympy as sp
+from typing import List
 from .multivariable_engine import MultivariableEngine
 
 def compute_partial(engine: MultivariableEngine, wrt_vars: List[sp.Symbol]) -> sp.Expr:

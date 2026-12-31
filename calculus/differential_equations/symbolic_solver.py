@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any
 
 def solve_symbolic_ode(eq_str: str, ivp: Dict[str, float] = None, func_name: str = 'y', var_name: str = 'x') -> Dict[str, Any]:
@@ -7,7 +8,7 @@ def solve_symbolic_ode(eq_str: str, ivp: Dict[str, float] = None, func_name: str
     y = sp.Function(func_name)(x)
     
     lhs, rhs = eq_str.split('=') if '=' in eq_str else (eq_str, "0")
-    ode_eq = sp.Eq(sp.sympify(lhs), sp.sympify(rhs))
+    ode_eq = sp.Eq(safe_parse(lhs), safe_parse(rhs))
     
     try:
         ics = {}

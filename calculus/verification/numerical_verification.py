@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 import numpy as np
 from typing import Dict, List, Tuple
 from .error_analysis import calculate_errors
@@ -9,7 +10,7 @@ def search_counterexample(lhs_str: str, rhs_str: str, vars_str: str, domain_boun
     Note: Failure to find a counterexample does NOT constitute a mathematical proof.
     """
     variables = sp.symbols(vars_str)
-    lhs_expr, rhs_expr = sp.sympify(lhs_str), sp.sympify(rhs_str)
+    lhs_expr, rhs_expr = safe_parse(lhs_str), safe_parse(rhs_str)
     
     f_lhs = sp.lambdify(variables, lhs_expr, modules=['numpy'])
     f_rhs = sp.lambdify(variables, rhs_expr, modules=['numpy'])

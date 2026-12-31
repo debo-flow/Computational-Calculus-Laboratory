@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any, List
 from .vector_fields import VectorFieldEngine
 
@@ -11,7 +12,7 @@ def surface_normal_vector(r_u: List[sp.Expr], r_v: List[sp.Expr]) -> List[sp.Exp
 def compute_flux(field: VectorFieldEngine, param_surface: List[str], uv_vars: str, u_bnds: tuple, v_bnds: tuple) -> Dict[str, Any]:
     """Φ = ∬_S F · n dS"""
     u, v = sp.symbols(uv_vars)
-    r = [sp.sympify(e) for e in param_surface]
+    r = [safe_parse(e) for e in param_surface]
     
     r_u = [sp.diff(c, u) for c in r]
     r_v = [sp.diff(c, v) for c in r]
@@ -26,6 +27,7 @@ def compute_flux(field: VectorFieldEngine, param_surface: List[str], uv_vars: st
         inner = sp.integrate(dot_prod, (u, u_bnds[0], u_bnds[1]))
         outer = sp.integrate(inner, (v, v_bnds[0], v_bnds[1]))
         return {
+            "Status": "Success",
             "Normal (n)": normal,
             "Integrand F·n": dot_prod,
             "Exact Flux": outer,

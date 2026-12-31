@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any, Union
 from calculus.functions.function_engine import FunctionEngine
 
@@ -12,8 +13,8 @@ def compute_definite_integral(engine: FunctionEngine, a_val: Any, b_val: Any) ->
     expr = engine.expression
 
     try:
-        a = sp.sympify(a_val)
-        b = sp.sympify(b_val)
+        a = safe_parse(a_val)
+        b = safe_parse(b_val)
         
         reversed_bounds = False
         if a.is_real and b.is_real and a > b:

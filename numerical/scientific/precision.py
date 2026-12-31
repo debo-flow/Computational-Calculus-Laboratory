@@ -1,11 +1,12 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 import mpmath
 from typing import Dict
 
 def compare_precision(expr_str: str, eval_point: float, dps: int = 50) -> Dict:
     """Compares standard 64-bit float precision against arbitrary multi-precision (mpmath)."""
     x = sp.Symbol('x')
-    expr = sp.sympify(expr_str)
+    expr = safe_parse(expr_str)
     
     # Standard IEEE 754 64-bit floating point
     f_float = sp.lambdify(x, expr, modules=['numpy'])

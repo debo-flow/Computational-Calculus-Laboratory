@@ -19,7 +19,7 @@ def compute_indefinite_integral(engine: FunctionEngine) -> Dict[str, Any]:
         has_unevaluated_integral = raw_antiderivative.has(sp.Integral)
         
         simplified_antiderivative = sp.simplify(raw_antiderivative)
-        full_expression = simplified_antiderivative + C
+        full_expression = f"{simplified_antiderivative} + C"
         
         # Verification via differentiation
         derivative_of_antiderivative = sp.diff(raw_antiderivative, x)

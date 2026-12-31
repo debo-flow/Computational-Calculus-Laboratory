@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Union, List
 from calculus.functions.function_engine import FunctionEngine
 from calculus.limits.limit_engine import LimitEngine
@@ -18,7 +19,7 @@ class ContinuityEngine:
         Evaluates the three conditions of continuity at a point x = a.
         """
         try:
-            a = sp.sympify(point_str)
+            a = safe_parse(point_str)
             
             # Condition 1: f(a) exists
             f_a = self.expr.subs(self.x, a)

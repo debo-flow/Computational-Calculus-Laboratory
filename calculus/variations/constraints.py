@@ -2,7 +2,7 @@ import sympy as sp
 from .functional import Functional
 
 def setup_isoperimetric_problem(F_str: str, G_str: str) -> dict:
-    """Constructs the modified Lagrangian H = F + \lambda G."""
+    r"""Constructs the modified Lagrangian H = F + \lambda G."""
     lam = sp.Symbol('lambda', real=True)
     
     F_func = Functional(F_str)

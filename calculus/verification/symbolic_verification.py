@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict
 
 def verify_symbolic_identity(lhs_str: str, rhs_str: str, assumptions: dict = None) -> Dict[str, str]:
@@ -7,7 +8,7 @@ def verify_symbolic_identity(lhs_str: str, rhs_str: str, assumptions: dict = Non
     Returns VERIFIED, NOT VERIFIED, or INCONCLUSIVE.
     """
     try:
-        lhs, rhs = sp.sympify(lhs_str), sp.sympify(rhs_str)
+        lhs, rhs = safe_parse(lhs_str), safe_parse(rhs_str)
         diff = sp.simplify(lhs - rhs)
         
         if diff == 0:

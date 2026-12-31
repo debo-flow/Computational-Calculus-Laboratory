@@ -1,24 +1,43 @@
-import sympy as sp
-from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+from __future__ import annotations
 
-def safe_parse(expr_str: str, evaluate: bool = True) -> sp.Expr:
+from typing import Any
+
+import sympy as sp
+
+from calculus.symbolic.safe_parser import (
+    ExpressionSecurityError,
+    compile_vectorized_1d,
+    safe_eval_real_1d,
+    safe_parse_expression,
+)
+
+
+def safe_parse(
+    expr_str: Any,
+    evaluate: bool = True,
+    symbol_overrides: dict[str, sp.Basic] | None = None,
+    real_vars: bool = False,
+) -> sp.Basic:
     """
-    Safely parses a mathematical string into a SymPy expression.
-    Explicitly disables arbitrary code execution and restricts locals/globals.
+    Zero-eval AST parser converting mathematical strings into SymPy expressions.
+    Replaces unsafe dynamic parsing calls across the repository.
     """
-    if not isinstance(expr_str, str) or not expr_str.strip():
+    _ = evaluate  # Retained for API compatibility; AST construction is always safe.
+    if isinstance(expr_str, str) and not expr_str.strip():
         raise ValueError("Empty or invalid expression string.")
-        
-    transformations = standard_transformations + (implicit_multiplication_application,)
-    
-    # Safe dictionary restricting available functions to SymPy math functions
-    safe_dict = {"__builtins__": None}
-    safe_dict.update({k: v for k, v in vars(sp).items() if not k.startswith('_')})
-    
-    try:
-        clean_str = expr_str.replace("^", "**")
-        expr = parse_expr(clean_str, local_dict=safe_dict, global_dict={}, 
-                          transformations=transformations, evaluate=evaluate)
-        return expr
-    except Exception as e:
-        raise ValueError(f"Syntax error in expression: {str(e)}")
+    return safe_parse_expression(
+        expr_str,
+        real_vars=real_vars,
+        symbol_overrides=symbol_overrides,
+        allow_relations=True,
+        allow_tuples=True,
+    )
+
+
+__all__ = [
+    "ExpressionSecurityError",
+    "compile_vectorized_1d",
+    "safe_eval_real_1d",
+    "safe_parse",
+    "safe_parse_expression",
+]

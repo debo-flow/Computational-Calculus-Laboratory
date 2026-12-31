@@ -1,4 +1,5 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, Any
 
 def analyze_radius_of_convergence(expr: sp.Expr, x: sp.Symbol, a: float) -> Dict[str, Any]:
@@ -6,7 +7,7 @@ def analyze_radius_of_convergence(expr: sp.Expr, x: sp.Symbol, a: float) -> Dict
     Estimates the Radius of Convergence (R) by finding the distance to the 
     nearest singularity in the complex plane.
     """
-    a_sym = sp.sympify(a)
+    a_sym = safe_parse(a)
     try:
         from sympy.calculus.singularities import singularities
         sings = singularities(expr, x)

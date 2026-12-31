@@ -1,13 +1,15 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from calculus.functions.function_engine import FunctionEngine
 from calculus.differentiation.derivative_engine import DerivativeEngine
 
-def plot_derivatives(engine: FunctionEngine, x_start: float, x_end: float, orders: list = [0, 1]) -> plt.Figure:
+def plot_derivatives(engine: FunctionEngine, x_start: float, x_end: float, orders: list = [0, 1]) -> Figure:
     """Plots f(x), f'(x), and f''(x) based on orders requested (0 is f(x))."""
     x_vals = np.linspace(x_start, x_end, 1000)
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     
     colors = ['#1f77b4', '#ff7f0e', '#2ca02c']
     labels = ['$f(x)$', "$f'(x)$", "$f''(x)$"]
@@ -30,7 +32,7 @@ def plot_derivatives(engine: FunctionEngine, x_start: float, x_end: float, order
     ax.legend()
     return fig
 
-def plot_tangent_secant(engine: FunctionEngine, a: float, h: float, span: float = 3.0) -> plt.Figure:
+def plot_tangent_secant(engine: FunctionEngine, a: float, h: float, span: float = 3.0) -> Figure:
     """Plots the function, the tangent line at a, and the secant line from a to a+h."""
     x_vals = np.linspace(a - span, a + span, 500)
     f_lambda = sp.lambdify(engine.x, engine.expression, modules=['numpy'])
@@ -42,7 +44,7 @@ def plot_tangent_secant(engine: FunctionEngine, a: float, h: float, span: float 
     dev_eng = DerivativeEngine(engine)
     f_prime_a = dev_eng.evaluate_derivative(a)
     
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.plot(x_vals, y_vals, label='$f(x)$', color='#1f77b4', linewidth=2)
     
     if isinstance(f_prime_a, float):

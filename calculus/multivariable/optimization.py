@@ -1,11 +1,12 @@
 import sympy as sp
+from calculus.symbolic.expression_parser import safe_parse
 from typing import Dict, List
 from .multivariable_engine import MultivariableEngine
 
 def lagrange_multipliers(obj_engine: MultivariableEngine, constraint_str: str) -> Dict:
     """Sets up and solves grad f = lambda * grad g."""
     lam = sp.Symbol('lambda')
-    g = sp.sympify(constraint_str)
+    g = safe_parse(constraint_str)
     
     grad_f = [sp.diff(obj_engine.expression, v) for v in obj_engine.vars]
     grad_g = [sp.diff(g, v) for v in obj_engine.vars]

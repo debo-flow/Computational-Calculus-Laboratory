@@ -41,7 +41,7 @@ def test_infinite_behavior():
 
 def test_oscillatory_behavior():
     res = get_limits("sin(1/x)", 0)
-    assert "AccumulationBounds" in str(res['Two-Sided Limit'])
+    assert ("AccumBounds" in str(res['Two-Sided Limit']) or "AccumulationBounds" in str(res['Two-Sided Limit']))
 
 def test_numerical_convergence_generation():
     engine = FunctionEngine("(1 + 1/x)^x")

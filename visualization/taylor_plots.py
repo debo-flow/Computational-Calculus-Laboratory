@@ -1,9 +1,11 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from calculus.taylor.taylor_engine import TaylorEngine
 
-def plot_taylor_approximation(t_engine: TaylorEngine, order: int, x_span: float = 5.0) -> plt.Figure:
+def plot_taylor_approximation(t_engine: TaylorEngine, order: int, x_span: float = 5.0) -> Figure:
     """Plots f(x) alongside T_n(x) to visualize convergence."""
     x_vals = np.linspace(t_engine.a - x_span, t_engine.a + x_span, 1000)
     
@@ -20,7 +22,7 @@ def plot_taylor_approximation(t_engine: TaylorEngine, order: int, x_span: float 
     if np.isscalar(y_t): y_t = np.full_like(x_vals, y_t)
     y_t = np.where(np.abs(y_t) > 100, np.nan, y_t)
     
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     ax.plot(x_vals, y_f, label='$f(x)$', color='black', linewidth=2)
     ax.plot(x_vals, y_t, label=f'$T_{{{order}}}(x)$', color='orange', linestyle='--', linewidth=2)
     
@@ -37,13 +39,13 @@ def plot_taylor_approximation(t_engine: TaylorEngine, order: int, x_span: float 
     
     return fig
 
-def plot_taylor_error_map(t_engine: TaylorEngine, orders: list, x_span: float = 3.0) -> plt.Figure:
+def plot_taylor_error_map(t_engine: TaylorEngine, orders: list, x_span: float = 3.0) -> Figure:
     """Plots E_n(x) = |f(x) - T_n(x)| on a log scale."""
     x_vals = np.linspace(t_engine.a - x_span, t_engine.a + x_span, 500)
     f_lam = sp.lambdify(t_engine.engine.x, t_engine.engine.expression, modules=['numpy'])
     y_f = f_lam(x_vals)
     
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = make_oo_subplots(figsize=(9, 5))
     
     for n in orders:
         T_n = t_engine.get_polynomial(n)

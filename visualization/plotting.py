@@ -1,9 +1,11 @@
+from matplotlib.figure import Figure
+from visualization.headless_plotting import make_oo_figure, make_oo_subplots
 import numpy as np
-import matplotlib.pyplot as plt
+
 import sympy as sp
 from calculus.functions.function_engine import FunctionEngine
 
-def plot_function(engine: FunctionEngine, x_start: float, x_end: float, num_points: int = 1000) -> plt.Figure:
+def plot_function(engine: FunctionEngine, x_start: float, x_end: float, num_points: int = 1000) -> Figure:
     """
     Generates a 2D plot for the given FunctionEngine.
     """
@@ -28,7 +30,7 @@ def plot_function(engine: FunctionEngine, x_start: float, x_end: float, num_poin
     y_vals = np.where(np.abs(y_vals) > 1000, np.nan, y_vals)
 
     # Plotting setup
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = make_oo_subplots(figsize=(8, 5))
     ax.plot(x_vals, y_vals, label=f'$f(x) = {sp.latex(engine.expression)}$', color='#1f77b4', linewidth=2)
     
     ax.axhline(0, color='black', linewidth=1)
