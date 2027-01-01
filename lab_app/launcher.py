@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verbose", action="store_true", help="Print HTTP access logs")
     args = parser.parse_args(argv)
 
-    port = args.port if args.port > 0 else (8000 if args.mode == "server" else 0)
+    port = args.port if args.port > 0 else (int(os.environ.get("PORT", "8000")) if args.mode == "server" else 0)
     server = create_server(host=args.host, port=port, verbose=args.verbose)
     bound_host, bound_port = server.server_address
     display_host = "127.0.0.1" if bound_host in ("0.0.0.0", "::", "") else bound_host  # noqa: S104

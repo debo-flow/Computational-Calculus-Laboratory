@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,7 +12,7 @@ from urllib.parse import urlparse
 from calculus.symbolic.safe_parser import ExpressionSecurityError
 from lab_app.api_handlers import API_ROUTES, handle_health, handle_verification
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+STATIC_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent)) / "lab_app" / "static"
 MAX_BODY_BYTES = 65_536
 
 
